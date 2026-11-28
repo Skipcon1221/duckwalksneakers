@@ -47,6 +47,7 @@ def layout(ctx, *, title, description, canonical_path, body, head_extra="", og_i
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="p:domain_verify" content="1cd2d3417fefc7b80ad7461267558da3"/>
 <title>{e(title)}</title>
 <meta name="description" content="{e(description)}">
 <link rel="canonical" href="{e(base + canonical_path)}">
