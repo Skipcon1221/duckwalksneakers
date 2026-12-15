@@ -1,5 +1,6 @@
 """HTML rendering (stdlib only, no template engine needed)."""
 import json
+import re
 from html import escape as e
 
 from .links import listing_url, store_search_url, store_home_url
@@ -19,6 +20,54 @@ def size_range(sizes):
     if not sizes:
         return ""
     return sizes[0] if len(sizes) == 1 else f"{sizes[0]} to {sizes[-1]}"
+
+
+TITLE_LIMIT = 60   # Google shows roughly 60 characters of a title before cutting it off
+DESC_LIMIT = 155   # and roughly 155 of a meta description
+
+
+def clean_name(name):
+    """Name for titles and descriptions: no curly quote marks around the colorway."""
+    return re.sub(r"\s{2,}", " ", name.replace("\u201c", "").replace("\u201d", "")).strip()
+
+
+def fit_title(options, limit=TITLE_LIMIT):
+    """First option that fits the limit, else the shortest one. Options go from richest to plainest."""
+    for o in options:
+        if len(o) <= limit:
+            return o
+    return min(options, key=len)
+
+
+def size_phrase(sizes):
+    """'Size 11' for one size, 'Sizes 10 to 12.5' for several, '' when no sizes are known."""
+    uniq = sorted({s for s in sizes if s}, key=size_sort_key)
+    if not uniq:
+        return ""
+    return f"Size {uniq[0]}" if len(uniq) == 1 else f"Sizes {uniq[0]} to {uniq[-1]}"
+
+
+def model_title(m, sizes, in_stock, site):
+    core = clean_name(m["name"])
+    code = m.get("style_code") or ""
+    if code and code.lower() not in core.lower():
+        core = f"{core} {code}"
+    # Style code and model name lead, because that is how people search ("553560-146", "Jordan 1 Mid Aquatone").
+    # The site name is added only when it still fits; Google shows the site name above the result anyway.
+    tail = "Sold Out" if not in_stock else size_phrase(sizes)
+    sneakers = "" if "sneaker" in core.lower() else " Sneakers"
+    opts = []
+    if tail:
+        opts += [f"{core} | {tail} | {site}", f"{core}{sneakers} | {tail}", f"{core} | {tail}"]
+    opts += [f"{core}{sneakers}", core]
+    return fit_title(opts)
+
+
+def fit_sizes(sizes, room):
+    """Every size if the list fits in room characters, else the range ('7 to 15')."""
+    uniq = sorted({s for s in sizes if s}, key=size_sort_key)
+    full = ", ".join(uniq)
+    return full if len(full) <= room else size_range(uniq)
 
 
 def jsonld(obj):
@@ -156,7 +205,6 @@ def model_page(m, ctx, similar, content):
     search = store_search_url(m["search_query"], cfg, seller)
     sizes = [l["size"] for l in m["listings"]]
     srange = size_range(sizes)
-    sc = f" {m['style_code']}" if m.get("style_code") else ""
     crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": cfg["site_name"], "item": base + "/"},
         {"@type": "ListItem", "position": 2, "name": m["brand"], "item": f"{base}/brand/{m['brand_slug']}/"},
@@ -165,11 +213,19 @@ def model_page(m, ctx, similar, content):
 
     if m["in_stock"]:
         prices = [l["price"] for l in m["listings"]]
-        title = f"{m['name']}{sc} | US Sizes {srange} | {cfg['site_name']}"
+        title = model_title(m, sizes, True, cfg["site_name"])
         conds = sorted({l["condition"] for l in m["listings"] if l["condition"]})
-        size_list = ", ".join(sorted({s for s in sizes if s}, key=size_sort_key))
-        desc = (f"Shop the {m['name']}{(' (' + m['style_code'] + ')') if m.get('style_code') else ''} in US sizes {size_list}"
-                f" from {fmt_price(min(prices))}. {', '.join(conds)}. Sold on eBay by {cfg['site_name']}.")
+        nm = clean_name(m["name"]) + (f" ({m['style_code']})" if m.get("style_code") else "")
+        uniq_sizes = {x for x in sizes if x}
+        lead = f"Shop the {nm} in US {'size' if len(uniq_sizes) == 1 else 'sizes'} "
+        price_txt = f" from {fmt_price(min(prices))}."
+        site_txt = f" Sold on eBay by {cfg['site_name']}."
+        # Keep the description near Google's display length: drop the condition text first if a long name needs the room.
+        tail = f"{price_txt} {', '.join(conds)}.{site_txt}" if conds else price_txt + site_txt
+        if len(lead) + len(size_range(sizes)) + len(tail) > DESC_LIMIT:
+            tail = price_txt + site_txt
+        size_list = fit_sizes(sizes, DESC_LIMIT - len(lead) - len(tail))
+        desc = lead + size_list + tail
         imgs = [l["image"] for l in m["listings"] if l["image"]]
         prod = {"@context": "https://schema.org", "@type": "Product", "name": m["name"],
                 "image": [i if i.startswith("http") else base + i for i in dict.fromkeys(imgs)][:6],
@@ -197,9 +253,11 @@ def model_page(m, ctx, similar, content):
         hero_img = m["image"]
         status = f'<p class="status in">In stock &middot; US {e(srange)} &middot; from {e(fmt_price(min(prices)))}</p>'
     else:
-        title = f"{m['name']}{sc} | Sold Out | {cfg['site_name']}"
-        desc = (f"The {m['name']}{(' (' + m['style_code'] + ')') if m.get('style_code') else ''} is sold out at "
-                f"{cfg['site_name']} right now. Check our eBay store for new pairs or shop similar sneakers in stock.")
+        title = model_title(m, [], False, cfg["site_name"])
+        nm = clean_name(m["name"]) + (f" ({m['style_code']})" if m.get("style_code") else "")
+        desc = f"The {nm} is sold out at {cfg['site_name']} right now. Check our eBay store for new pairs or shop similar sneakers in stock."
+        if len(desc) > DESC_LIMIT:
+            desc = f"The {nm} is sold out right now. Check our eBay store for new pairs or shop similar sneakers in stock."
         stock_html = f"""<section class="soldout-box"><h2>Sold out for now</h2>
 <p>We don't have the {e(m['name'])} listed right now. New pairs come in often, so
 <a href="{e(search)}" rel="noopener">check our eBay store for this model</a>, or shop similar pairs below.</p></section>"""
@@ -224,13 +282,16 @@ def model_page(m, ctx, similar, content):
     if similar:
         similar_html = f'<section class="similar"><h2>{"Similar pairs in stock" if not m["in_stock"] else "You might also like"}</h2><div class="grid">{"".join(card(s, ctx) for s in similar)}</div></section>'
 
-    head = f"""<div class="model-head"><p class="brand">{e(m['brand'])}</p><h1>{e(m['name'])}</h1>
-  {f'<p class="code">Style code {e(m["style_code"])}</p>' if m.get('style_code') else ''}
+    code = m.get("style_code") or ""
+    code_in_h1 = bool(code) and "\u201c" not in m["name"] and code.lower() not in m["name"].lower()
+    h1 = f"{m['name']} {code}" if code_in_h1 else m["name"]
+    head = f"""<div class="model-head"><p class="brand">{e(m['brand'])}</p><h1>{e(h1)}</h1>
+  {f'<p class="code">Style code {e(code)}</p>' if code and not code_in_h1 else ''}
   {status}
   <a class="btn btn-ghost" href="{e(search)}" rel="noopener">Search this model in our eBay store</a></div>"""
     if m["in_stock"]:
         ebay_html = ebay_block(f"""<div class="model-hero">
-  <div class="model-img"><img src="{e(hero_img or '/assets/no-photo.svg')}" alt="{e(m['name'])}" width="600" height="600"></div>
+  <div class="model-img"><img src="{e(hero_img or '/assets/no-photo.svg')}" alt="{e(h1)}" width="600" height="600"></div>
   {head}
 </div>
 {stock_html}
@@ -281,9 +342,13 @@ def home_page(ctx, brands):
 {''.join(sections)}
 {guide_strip(ctx)}"""
     ld = {"@context": "https://schema.org", "@type": "WebSite", "name": cfg["site_name"], "url": base + "/"}
-    return layout(ctx, title=f"{cfg['site_name']} | Jordan, Nike, adidas & more sneakers by size",
-                  description=f"{cfg['site_name']}: shop {total_pairs} sneakers in stock by model and size, including "
-                              + ", ".join(b for b, _ in ctx["brand_index"][:4]) + ". Every pair is sold on eBay.",
+    # Name up to three real sneaker brands (not apparel, and not "Air Jordan" next to "Jordan").
+    sneaker_brands = {"Nike", "Jordan", "adidas", "New Balance", "Asics", "Puma", "Reebok", "Converse", "Vans", "Salomon", "On", "Hoka"}
+    named = [b for b, _ in ctx["brand_index"] if b in sneaker_brands][:3] or ["Nike", "Jordan"]
+    in_title = ", ".join(named[:-1]) + (" & " if len(named) > 1 else "") + named[-1]
+    in_desc = ", ".join(named[:-1]) + (" and " if len(named) > 1 else "") + named[-1]
+    return layout(ctx, title=f"{cfg['site_name']} | {in_title} Shoes by Size",
+                  description=f"Shop {total_pairs} {in_desc} sneakers in stock by model and size at {cfg['site_name']} in Southwest Florida. Every pair is sold on eBay.",
                   canonical_path="/", body=body, head_extra=jsonld(ld))
 
 
@@ -293,7 +358,7 @@ def brand_page(ctx, bname, b_slug, models):
     body = f"""<nav class="crumbs"><a href="/">Home</a> / <span>{e(bname)}</span></nav>
 <section class="brand-sec"><h1>{e(bname)} sneakers</h1><p class="lead">{n_in} {e(bname)} models in stock now. Pick a model to see every size and price.</p>
 {ebay_block('<div class="grid">' + ''.join(card(m, ctx) for m in models) + '</div>')}</section>"""
-    return layout(ctx, title=f"{bname} Sneakers by Model & Size | {cfg['site_name']}",
+    return layout(ctx, title=fit_title([f"{bname} Sneakers for Sale by Size | {cfg['site_name']}", f"{bname} Sneakers for Sale by Size"]),
                   description=f"Shop {n_in} {bname} sneaker models in stock at {cfg['site_name']}, with every size and price. Sold on eBay.",
                   canonical_path=f"/brand/{b_slug}/", body=body)
 
