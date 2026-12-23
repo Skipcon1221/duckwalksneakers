@@ -50,6 +50,33 @@ def write(rel, html):
         f.write(html)
 
 
+NOINDEX_META = '<meta name="robots" content="noindex">'
+
+
+def model_page_is_noindex(slug, out_dir=OUT):
+    path = os.path.join(out_dir, slug, "index.html")
+    if not os.path.exists(path):
+        return True
+    with open(path, encoding="utf-8") as f:
+        return NOINDEX_META in f.read()
+
+
+def sitemap_model_entries(models, base, now_iso, sample=False, out_dir=OUT):
+    """In-stock, indexable model URLs only. Sold-out pages stay online but stay out of the sitemap.
+
+    Live pages are also skipped when the written HTML is marked noindex, so a sold-out
+    or otherwise noindex model URL cannot leak into sitemap.xml.
+    """
+    entries = []
+    for m in sorted(models, key=lambda x: x["slug"]):
+        if not m.get("in_stock"):
+            continue
+        if not sample and model_page_is_noindex(m["slug"], out_dir=out_dir):
+            continue
+        entries.append((f"{base}/{m['slug']}/", m.get("last_changed", now_iso)))
+    return entries
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--sample", action="store_true")
@@ -206,7 +233,8 @@ def main():
         urls += [(base + g["path"], g["modified"]) for g in guides]
     urls += [(f"{base}/brand/{bs}/", now_iso) for _, bs in brand_index]
     # Sold-out pages stay online for old links, but they are noindex and stay out of the sitemap.
-    urls += [(f"{base}/{m['slug']}/", m.get("last_changed", now_iso)) for m in sorted(in_stock, key=lambda x: x["slug"])]
+    # Sample builds mark every page noindex, so they still list in-stock sample models only.
+    urls += sitemap_model_entries(models, base, now_iso, sample=(mode == "sample"))
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     sm += [f"  <url><loc>{u}</loc><lastmod>{lm[:10]}</lastmod></url>" for u, lm in urls]
     sm.append("</urlset>")

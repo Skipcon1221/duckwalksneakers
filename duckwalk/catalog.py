@@ -46,7 +46,20 @@ SILHOUETTE_PATTERNS = [
     ("pegasus", re.compile(r"pegasus", re.I)),
     ("lunar roam", re.compile(r"lunar roam", re.I)),
     ("jumpman two trey", re.compile(r"two trey", re.I)),
+    ("jordan 6 rings", re.compile(r"jordan 6 rings", re.I)),
+    ("jordan 11 cmft", re.compile(r"jordan 11 cmft", re.I)),
+    ("jordan stay loyal 3", re.compile(r"stay loyal 3", re.I)),
+    ("jordan stay loyal", re.compile(r"stay loyal", re.I)),
+    ("jordan max aura 2", re.compile(r"max aura 2", re.I)),
+    ("jordan max aura", re.compile(r"max aura", re.I)),
+    ("jordan mvp", re.compile(r"jordan mvp", re.I)),
+    ("jordan sixty plus", re.compile(r"sixty plus", re.I)),
+    ("jordan city boot", re.compile(r"city boot", re.I)),
+    ("jordan court", re.compile(r"jordan court", re.I)),
+    ("jordan nfh", re.compile(r"jordan nfh|\bnfh\b", re.I)),
+    ("acg air exploraid", re.compile(r"air exploraid|exploraid", re.I)),
     ("chuck 70", re.compile(r"chuck taylor|chuck 70", re.I)),
+    ("990v6", re.compile(r"990\s*v?6", re.I)),
     ("5740", re.compile(r"57/?40|5740", re.I)),
 ]
 
@@ -84,9 +97,13 @@ def silhouette_entry(catalog, model):
 
 
 def apply_catalog(model, catalog):
-    """Fill colorway and display name from the catalog when we know the style code."""
+    """Fill colorway and display name from the catalog when we know the style code.
+
+    A verified catalog colorway always wins over a generic listing color such as
+    "Black" or "White". Partial style codes are left unmatched.
+    """
     entry = style_entry(catalog, model.get("style_code") or "")
-    if entry.get("colorway") and not model.get("colorway"):
+    if entry.get("colorway"):
         model["colorway"] = entry["colorway"]
     if model.get("colorway"):
         model["name"] = display_name(model.get("brand") or "", model.get("model") or model.get("name") or "", model["colorway"])

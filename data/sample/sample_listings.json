@@ -1182,6 +1182,112 @@
      "value": "2021"
     }
    ]
+  },
+  {
+   "itemId": "v1|SAMPLE0000000021|0",
+   "title": "Nike Air Force 1 FJ4146-002 Size 10 Mens New",
+   "price": {
+    "value": "109.00",
+    "currency": "USD"
+   },
+   "condition": "New with box",
+   "image": {
+    "imageUrl": "/sample-img/dd1391-100.svg"
+   },
+   "itemWebUrl": "https://www.ebay.com/itm/SAMPLE0000000021",
+   "seller": {
+    "username": "ukcats239"
+   },
+   "buyingOptions": [
+    "FIXED_PRICE",
+    "BEST_OFFER"
+   ],
+   "shippingOptions": [
+    {
+     "shippingCostType": "FIXED",
+     "shippingCost": {
+      "value": "14.95",
+      "currency": "USD"
+     }
+    }
+   ],
+   "localizedAspects": [
+    {
+     "name": "Brand",
+     "value": "Nike"
+    },
+    {
+     "name": "Model",
+     "value": "Nike Air Force 1"
+    },
+    {
+     "name": "Color",
+     "value": "Black"
+    },
+    {
+     "name": "Style Code",
+     "value": "FJ4146-002"
+    },
+    {
+     "name": "US Shoe Size",
+     "value": "10"
+    },
+    {
+     "name": "Department",
+     "value": "Men"
+    }
+   ]
+  },
+  {
+   "itemId": "v1|SAMPLE0000000022|0",
+   "title": "Jordan 6 Rings 323419-147 Size 6Y New",
+   "price": {
+    "value": "95.00",
+    "currency": "USD"
+   },
+   "condition": "New with box",
+   "image": {
+    "imageUrl": "/sample-img/fv5029-006.svg"
+   },
+   "itemWebUrl": "https://www.ebay.com/itm/SAMPLE0000000022",
+   "seller": {
+    "username": "ukcats239"
+   },
+   "buyingOptions": [
+    "FIXED_PRICE",
+    "BEST_OFFER"
+   ],
+   "shippingOptions": [
+    {
+     "shippingCostType": "FIXED",
+     "shippingCost": {
+      "value": "14.95",
+      "currency": "USD"
+     }
+    }
+   ],
+   "localizedAspects": [
+    {
+     "name": "Brand",
+     "value": "Jordan"
+    },
+    {
+     "name": "Model",
+     "value": "Jordan 6 Rings"
+    },
+    {
+     "name": "Style Code",
+     "value": "323419-147"
+    },
+    {
+     "name": "US Shoe Size",
+     "value": "6Y"
+    },
+    {
+     "name": "Department",
+     "value": "Grade School"
+    }
+   ]
   }
  ]
 }
