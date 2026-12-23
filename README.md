@@ -22,10 +22,12 @@ cd site && python3 -m http.server 8000   # look at it locally
 | `data/sample/` | **SAMPLE** fixture (invented listings, labeled `_SAMPLE_DATA: true`) + placeholder photos generator |
 | `data/live/registry.json` | Every model ever seen: name, URL slug, dates, change hash. No photos, prices or item IDs. Slugs never change; pages are never deleted |
 | `data/live/model_content.json` | Per-model copy slots (`about`, `release_info`, `fit_notes`). Empty = hidden on the live site |
+| `data/model_catalog.json` | Editorial colorway names, about copy and fit notes keyed by style code or silhouette. Used when the slug copy is empty |
 | `.github/workflows/build.yml` | Rebuild on GitHub Actions every 3 hours, then deploy `site/` to Cloudflare Pages (Direct Upload with `cloudflare/wrangler-action`) |
 
 Behavior
-- **Sold out:** page stays at the same URL with a neutral image (the eBay photo and item specifics are dropped once the listing ends, per API License 8.1(b)(1)), shows "Sold out for now", links to a store search for that model and to 4 similar in-stock models. `Product` JSON-LD is dropped (only breadcrumbs) so Google doesn't show a stale price.
+- **Sold out:** page stays at the same URL with a neutral image (the eBay photo and item specifics are dropped once the listing ends, per API License 8.1(b)(1)), shows "Sold out for now", links to a store search for that model and to similar in-stock models. Sold-out pages are `noindex` and left out of the sitemap. They are not shown on the home page. Brand pages keep a text list so old links still work. `Product` JSON-LD is dropped (only breadcrumbs) so Google doesn't show a stale price.
+- **Size cleanup:** listing sizes like `10(SHOEBOXDAMAGE)` or `VARIES` are cleaned for titles, headings and size lists. The Buy on eBay link still goes to the original listing. Condition notes from the size field show next to the listing condition.
 - **Freshness:** every page shows "Listings updated X hours ago" (computed in the browser). If the data is older than 6 hours, a red "may be out of date, confirm on eBay" note appears.
 - **EPN:** set `epn_campaign_id` in `config.json` (or the `EPN_CAMPAIGN_ID` repo variable). Item links then use the API's `itemAffiliateWebUrl`, other eBay links get EPN params, links get `rel="sponsored"`, and the EPN disclosure ("As an eBay Partner Network Affiliate, we earn from qualifying purchases") appears at the top of every page and in the footer.
 - **Sample safety:** sample builds show a yellow SAMPLE banner, are `noindex`, and robots.txt blocks crawling. CI sets `REQUIRE_LIVE=1` so it fails instead of publishing sample data.

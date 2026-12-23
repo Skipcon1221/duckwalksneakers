@@ -1,0 +1,231 @@
+{
+  "_help": "Editorial catalog keyed by style code and silhouette. Colorway names and copy only. No eBay listing titles, prices, photos or item IDs.",
+  "silhouettes": {
+    "air force 1": {
+      "about": "The Nike Air Force 1 is a leather low-top with a padded collar, a perforated toe and Nike Air in the heel. It started as a basketball shoe and is now one of the most common everyday sneakers. Use the style code on this page to match the colorway.",
+      "fit_notes": "Many people find Air Force 1s run a little big. A common starting point is true to size, or half a size down if you like a snug fit. Wide feet usually do better staying true to size. Fit still depends on your foot, so check the US size on each listing."
+    },
+    "air force 1 07": {
+      "about": "The Air Force 1 '07 is the standard modern version of the AF1. It keeps the original look: leather upper, cupsole, and Nike Air in the heel. This is the pair most people mean when they say Air Force 1.",
+      "fit_notes": "The '07 usually fits like other Air Force 1 lows. Many people go true to size or half a size down. If you have wide feet, stay true to size. Check the US size on the listing before you buy."
+    },
+    "air force 1 07 lv8": {
+      "about": "Air Force 1 '07 LV8 pairs keep the same AF1 shape with different materials, colors or small design details. LV8 is short for Level 8. Sizing is the same as a regular Air Force 1 '07.",
+      "fit_notes": "LV8 Air Force 1s fit like the regular '07. Many people go true to size or half a size down. Wide feet usually stay true to size. Check the US size on each listing."
+    },
+    "air max 90": {
+      "about": "The Nike Air Max 90 is a 1990 runner with a visible Max Air unit in the heel, a mixed upper and a waffle outsole. It is a daily sneaker for a lot of people, with a softer heel than a basic court shoe.",
+      "fit_notes": "Most people wear the Air Max 90 true to size. It is a medium-width shoe. If the front feels tight, or you wear thick socks, half a size up is a common choice. Check the US size on each listing."
+    },
+    "air max 90 premium": {
+      "about": "Air Max 90 Premium pairs keep the classic 90 shape and add upgraded materials, such as quilted or leather-like panels. The heel still uses a visible Max Air unit.",
+      "fit_notes": "Premium Air Max 90s usually fit like the regular 90: true to size for most people. Half a size up is a common choice if you have wide feet. Check the US size on each listing."
+    },
+    "air max 90 se": {
+      "about": "Air Max 90 SE pairs are special-edition takes on the Air Max 90. The shape and heel Air unit stay the same, while the upper materials or print change with the colorway.",
+      "fit_notes": "Air Max 90 SE pairs usually fit like a regular Air Max 90. Most people start true to size. Check the US size on each listing."
+    },
+    "air max 2017": {
+      "about": "The Nike Air Max 2017 is a sleek runner with a molded mesh upper and a full-length Max Air unit. It looks lower and more modern than the Air Max 90.",
+      "fit_notes": "Many people wear the Air Max 2017 true to size, but the front can feel snug. If you have wide feet, half a size up is a common workaround. Check the US size on each listing."
+    },
+    "air max 270": {
+      "about": "The Nike Air Max 270 is a lifestyle shoe built around a large 270-degree Air unit in the heel. The upper is usually a light knit or mesh, and the look is more casual than a classic runner.",
+      "fit_notes": "Most people wear the Air Max 270 true to size. The heel unit is tall, so the shoe can feel roomy in the back. Check the US size on each listing."
+    },
+    "air max 2013": {
+      "about": "The Nike Air Max 2013 is a retro runner with a layered upper and visible Air. It sits in the same family as other numbered Air Max models, with a bulkier look than the 2017.",
+      "fit_notes": "Most people start true to size in the Air Max 2013. Check the US size on each listing, since stock changes as pairs sell."
+    },
+    "air max plus": {
+      "about": "The Nike Air Max Plus, often called the TN, has a wavy upper, a Tuned Air sole and a bold runner look from the late 1990s.",
+      "fit_notes": "Many people wear the Air Max Plus true to size. The upper is structured, so a snug fit is normal. Check the US size on each listing."
+    },
+    "air max excee": {
+      "about": "The Nike Air Max Excee is a modern lifestyle shoe that borrows the Air Max 90 look, with a visible heel Air unit and a mixed upper.",
+      "fit_notes": "Most people wear the Air Max Excee true to size. Check the US size on each listing."
+    },
+    "air max ltd 3": {
+      "about": "The Nike Air Max LTD 3 is a lifestyle Air Max with a leather-like upper and a visible heel Air unit. It is a simple everyday pair.",
+      "fit_notes": "Most people start true to size in the Air Max LTD 3. Check the US size on each listing."
+    },
+    "air vapormax 2023": {
+      "about": "The Nike Air VaporMax 2023 uses a full-length VaporMax sole with a knit-style upper. It is a modern Air Max with a soft, bouncy feel underfoot.",
+      "fit_notes": "Most people wear the VaporMax 2023 true to size. The knit upper can feel close at first and then ease up. Check the US size on each listing."
+    },
+    "jordan 1": {
+      "about": "The Air Jordan 1 is the 1985 high-top that started the Jordan line. Current pairs keep the leather upper, Nike Air in the heel and the classic Wings and Swoosh layout. Height changes by version: High, Mid or Low.",
+      "fit_notes": "Most people find Air Jordan 1s true to size, with a fairly narrow toe. If you have wide feet, think about half a size up. Check the US size on each listing."
+    },
+    "jordan 1 low": {
+      "about": "The Air Jordan 1 Low sits below the ankle like a regular sneaker. It keeps the Jordan 1 leather look in a lower, easier shape for warm weather.",
+      "fit_notes": "Most people wear the Air Jordan 1 Low true to size. The toe can feel narrow. Wide feet often go half a size up. Check the US size on each listing."
+    },
+    "jordan 1 low se": {
+      "about": "Air Jordan 1 Low SE pairs are special-edition Lows. The cut stays below the ankle, while materials or color blocking change with the release.",
+      "fit_notes": "Jordan 1 Low SE pairs usually fit like a regular Jordan 1 Low: true to size for most people, with a fairly narrow toe. Check the US size on each listing."
+    },
+    "jordan 1 mid": {
+      "about": "The Air Jordan 1 Mid has a collar that covers the ankle without the full height of the High. It is the middle option between the Low and the High.",
+      "fit_notes": "Most people wear the Air Jordan 1 Mid true to size. The collar needs a little break-in. Wide feet often go half a size up. Check the US size on each listing."
+    },
+    "jordan 1 mid se": {
+      "about": "Air Jordan 1 Mid SE pairs are special-edition Mids. The ankle-height collar stays, while materials or colors change with the release.",
+      "fit_notes": "Jordan 1 Mid SE pairs usually fit like a regular Jordan 1 Mid. Most people start true to size. Check the US size on each listing."
+    },
+    "jordan 1 high": {
+      "about": "The Air Jordan 1 High is the original tall-collar Jordan 1. It has the most leather of the three heights and the classic high-top look.",
+      "fit_notes": "Most people wear the Air Jordan 1 High true to size. The collar can feel firm until it breaks in. Wide feet often go half a size up. Check the US size on each listing."
+    },
+    "shox r4": {
+      "about": "The Nike Shox R4 is the first Shox shoe, from 2000. Four columns sit under the heel, and the rest of the sole stays low. It is the runner-style Shox.",
+      "fit_notes": "Most people wear the Shox R4 true to size. The heel columns give a firm, springy feel. Check the US size on each listing."
+    },
+    "shox tl": {
+      "about": "The Nike Shox TL runs Shox columns the full length of the sole. It is the tallest and boldest of the common Shox models.",
+      "fit_notes": "Most people wear the Shox TL true to size. The tall sole takes a short adjustment if you usually wear low shoes. Check the US size on each listing."
+    },
+    "shox nz": {
+      "about": "The Nike Shox NZ is a lower, cleaner Shox with a leather or leather-look upper. It is the everyday-looking model in the Shox family.",
+      "fit_notes": "Most people wear the Shox NZ true to size. Check the US size on each listing."
+    },
+    "dunk low": {
+      "about": "The Nike Dunk Low is a low-cut court shoe from the 1980s, with a padded collar, leather or mixed overlays and a simple rubber cupsole.",
+      "fit_notes": "Most people wear Dunk Lows true to size. Some pairs feel a little snug at first because of the padded collar. Check the US size on each listing."
+    },
+    "dunk high": {
+      "about": "The Nike Dunk High is the high-top version of the Dunk, with a taller collar and the same court-shoe shape.",
+      "fit_notes": "Most people wear Dunk Highs true to size. The collar needs a little break-in. Check the US size on each listing."
+    },
+    "cortez": {
+      "about": "The Nike Cortez is a classic low runner with a nylon or leather upper, a foam midsole and a herringbone outsole. It is a simple everyday shoe.",
+      "fit_notes": "Many people wear the Cortez true to size. Leather pairs can feel firm until they soften. Check the US size on each listing."
+    },
+    "foamposite pro": {
+      "about": "The Nike Air Foamposite Pro has a molded Foamposite shell, a large Swoosh and Zoom Air underfoot. It is a bold basketball shoe with a glove-like upper.",
+      "fit_notes": "Many people wear Foamposite Pros true to size. The molded shell does not stretch much, so a close fit is normal. Check the US size on each listing."
+    },
+    "court vision mid": {
+      "about": "The Nike Court Vision Mid is a mid-cut lifestyle shoe with a basketball look, a padded collar and a simple cupsole.",
+      "fit_notes": "Most people wear the Court Vision Mid true to size. Check the US size on each listing."
+    },
+    "manoa": {
+      "about": "The Nike Manoa Leather is a weather-ready boot-style sneaker with a leather upper and a rugged outsole. It is built more for daily wear than for the court.",
+      "fit_notes": "Most people start true to size in the Manoa. Check the US size on each listing."
+    },
+    "pegasus": {
+      "about": "Nike Pegasus shoes are everyday runners. Current pairs keep a breathable upper and foam cushioning meant for regular miles and daily wear.",
+      "fit_notes": "Most people wear Pegasus shoes true to size. Check the US size on each listing."
+    },
+    "lunar roam": {
+      "about": "The Nike Lunar Roam is a lifestyle shoe with a chunky sole and a mixed upper. It is built as an everyday pair rather than a race shoe.",
+      "fit_notes": "Most people start true to size in the Lunar Roam. Check the US size on each listing."
+    },
+    "jumpman two trey": {
+      "about": "The Jordan Jumpman Two Trey is a mid-cut lifestyle shoe with a Jordan look, a padded collar and a simple cupsole.",
+      "fit_notes": "Most people wear the Jumpman Two Trey true to size. Check the US size on each listing."
+    },
+    "chuck 70": {
+      "about": "The Converse Chuck Taylor All Star 70 is the upgraded Chuck, with a thicker midsole, better cushioning and a slightly more premium canvas build than the standard Chuck.",
+      "fit_notes": "Many people size down half a size in Chuck 70s, since they often run long. Check the US size on each listing."
+    },
+    "5740": {
+      "about": "The New Balance 57/40 is a chunky lifestyle shoe that mixes 574 and 997 shapes, with a thick midsole and a mixed upper.",
+      "fit_notes": "Most people wear the New Balance 57/40 true to size. Check the US size on each listing."
+    }
+  },
+  "styles": {
+    "FJ4146-002": {
+      "colorway": "Black/University Red",
+      "about": "This Air Force 1 '07 is the Black/University Red pair, often called Bred. The upper and midsole are black, with University Red on the Swoosh, heel tab and outsole."
+    },
+    "IM5752-600": {
+      "colorway": "University Red/Sail",
+      "about": "This Air Force 1 '07 LV8 is University Red/Sail. University Red leather covers the toe, heel and eyelets, with a Sail quarter, black Swoosh and black outsole."
+    },
+    "IQ7129-001": {
+      "colorway": "Black/Gum Medium Brown/Volt/White",
+      "about": "This Air Max 90 Premium is Black/Gum Medium Brown/Volt/White. It has a black upper, a white Swoosh, Volt on the heel Air unit and a gum waffle outsole."
+    },
+    "IX4088-657": {
+      "colorway": "University Red",
+      "about": "This Air Force 1 '07 LV8 is the University Red pair. The upper is University Red, with a white midsole and a University Red outsole."
+    },
+    "IZ4713-355": {
+      "colorway": "Sequoia Camo",
+      "about": "This Air Max 90 SE is the Sequoia Camo pair, officially Sequoia/Light Orewood Brown/Rough Green. The upper uses a digital camo print in those earth tones."
+    },
+    "IM5752-400": {
+      "colorway": "Old Royal",
+      "about": "This Air Force 1 '07 LV8 is Old Royal. The upper is white with Old Royal overlays, a black Swoosh and a black outsole."
+    },
+    "IQ0289-010": {
+      "colorway": "Neon",
+      "about": "This Air Max 90 is the Neon pair, officially Black/Anthracite/Light Charcoal/Neon Yellow. Grey and black panels sit under neon yellow hits on the Swoosh and heel Air unit."
+    },
+    "FJ4146-126": {
+      "colorway": "White/Game Royal",
+      "about": "This Air Force 1 '07 is White/Game Royal. The upper is white leather, with Game Royal on the Swoosh, heel tab, midsole and outsole."
+    },
+    "IM9616-002": {
+      "colorway": "Black/Chrome Yellow",
+      "about": "This Air Max 90 is Black/Chrome Yellow/Black. The upper is mostly black, with Chrome Yellow on the Nike branding and a yellow-tinted heel Air unit."
+    },
+    "849559-005": {
+      "colorway": "Light Bone",
+      "about": "This Air Max 2017 is Light Bone, officially Light Bone/Matte Silver/Off White. It is a light grey take on the molded mesh 2017 upper."
+    },
+    "849559-405": {
+      "colorway": "Binary Blue",
+      "about": "This Air Max 2017 is Binary Blue, officially Binary Blue/Obsidian/Black. The mesh upper fades from blue at the heel toward a darker toe."
+    },
+    "DM0029-012": {
+      "colorway": "Smoke Grey/Light Lemon Twist",
+      "about": "This Air Max 90 is Smoke Grey/Light Lemon Twist/Black/Photon Dust. The upper is mostly grey, with Light Lemon Twist accents and a Photon Dust Swoosh."
+    },
+    "IQ7130-001": {
+      "colorway": "Black/Cinnamon",
+      "about": "This Air Max 90 Premium is Black/Cinnamon/Black. The upper is mostly black, with cinnamon accents."
+    },
+    "378341-402": {
+      "colorway": "Midnight Navy/Metallic Silver",
+      "about": "This Shox NZ is Midnight Navy/Metallic Silver/Black. Silver panels sit on the sides and toe, with navy on the tongue, collar and heel columns."
+    },
+    "HQ1988-009": {
+      "colorway": "Metallic Silver/Black/Team Crimson",
+      "about": "This Shox R4 is Metallic Silver/Black/Team Crimson. The upper is metallic silver, with black and Team Crimson accents on the Swoosh and heel columns."
+    },
+    "AV7892-100": {
+      "colorway": "White/Metallic Gold",
+      "about": "This Air Max 270 is White/Metallic Gold-Black. The upper is white with black overlays, metallic gold branding and a black 270 heel Air unit."
+    },
+    "553558-045": {
+      "colorway": "Neutral Grey/Infrared 23",
+      "about": "This Air Jordan 1 Low is Neutral Grey/Summit White/Infrared 23. Summit White leather sits under Neutral Grey overlays, with black on the Swoosh and heel and Infrared 23 trim."
+    },
+    "553560-146": {
+      "colorway": "White/Neutral Grey",
+      "about": "This Air Jordan 1 Low is White/Neutral Grey/Gum Medium Brown/Midnight Navy. It is a kids sizing pair with a white and grey upper and a gum outsole."
+    },
+    "HF0794-600": {
+      "colorway": "Gym Red/Black",
+      "about": "This Air Foamposite Pro is Gym Red/Black, often called Red October. The molded shell is Gym Red, with black on the outsole and small trim details."
+    },
+    "HF5744-146": {
+      "colorway": "Since 1972",
+      "about": "This Air Force 1 LV8 is the Since 1972 pair, officially White/Deep Royal Blue/Gym Red. It is a grade-school pair with a white upper and royal blue and gym red accents."
+    },
+    "DQ8426-103": {
+      "colorway": "Green Glow",
+      "about": "This Air Jordan 1 Mid is Green Glow, officially White/Black/Green Glow. The upper is white with black overlays and Green Glow on the Swoosh and Wings logo."
+    },
+    "DZ2794-001": {
+      "colorway": "Panda",
+      "about": "This Dunk Low Twist is the Panda pair, White/Black. It has a white base, black overlays and the Twist model's extra panel details."
+    },
+    "FB8895-601": {
+      "colorway": "Red Stardust",
+      "about": "This Dunk Low is Red Stardust, officially Red Stardust/Summit White/Sanddrift. Sanddrift panels sit under Red Stardust overlays, with a white Swoosh and midsole."
+    }
+  }
+}

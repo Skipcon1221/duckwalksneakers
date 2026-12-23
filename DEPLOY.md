@@ -122,7 +122,7 @@ Things to know
 - Checks the first Cloudflare deploy on duckwalksneakers.pages.dev before DNS changes.
 - Confirms DNS, HTTPS, the old-Shopify-link redirect and the 3-hour schedule work.
 - Ongoing: writes verified `about` / `release_info` / `fit_notes` copy in `data/live/model_content.json`
-  (no invented facts), watches the Actions log, adds the EPN campaign ID when you have one.
+  or `data/model_catalog.json` (no invented facts), watches the Actions log, adds the EPN campaign ID when you have one.
 
 ## Run it locally
 

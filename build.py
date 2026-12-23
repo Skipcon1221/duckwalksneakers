@@ -13,16 +13,17 @@ import hashlib
 import argparse
 import json
 import os
-import re
 import shutil
 import sys
 from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
 
 from duckwalk import ebay
-from duckwalk.models import group, group_report, slugify, size_sort_key
+from duckwalk.models import group, group_report, slugify
 from duckwalk import render
 from duckwalk import guides as guidelib
+from duckwalk.catalog import load_catalog, apply_catalog, content_for_model
+from duckwalk.related import build_related_map, sibling_links
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "site")
@@ -47,10 +48,6 @@ def write(rel, html):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
         f.write(html)
-
-
-def tokens(s):
-    return set(re.findall(r"[a-z0-9]+", (s or "").lower())) - {"air", "retro", "og", "the", "nike", "jordan"}
 
 
 def main():
@@ -137,6 +134,16 @@ def main():
         models.append(m)
         content.setdefault(m["slug"], {"about": "", "release_info": "", "fit_notes": ""})
 
+    catalog = load_catalog()
+    for m in models:
+        apply_catalog(m, catalog)
+        # Persist only catalog/aspect colorway identity, never listing titles, photos or prices.
+        r = reg[m["key"]]
+        if m.get("colorway"):
+            r["colorway"] = m["colorway"]
+            r["name"] = m["name"]
+            r["search_query"] = m.get("search_query") or r.get("search_query")
+
     # Home/brand ordering: in-stock first (most pairs), sold-out after.
     def order(m):
         return (not m["in_stock"], -len(m["listings"]), m["name"])
@@ -160,6 +167,7 @@ def main():
                     ignore=None if mode == "sample" else shutil.ignore_patterns("sample-img"))
 
     in_stock = [m for m in models if m["in_stock"]]
+    related = build_related_map(models, in_stock)
     # Buying guides (our own copy from content/guides/*.md). Built before the model pages so each model
     # page can link to its guides.
     guides = guidelib.load_guides(ROOT)
@@ -168,10 +176,10 @@ def main():
     valid_paths = {"/", "/privacy/", "/guides/"} | {f"/{m['slug']}/" for m in models}
     valid_paths |= {f"/brand/{bs}/" for _, bs in brand_index} | {g["path"] for g in guides}
     for m in models:
-        mt = tokens(m["name"])
-        cands = [s for s in in_stock if s["key"] != m["key"]]
-        cands.sort(key=lambda s: (s["brand"] != m["brand"], -len(mt & tokens(s["name"])), -len(s["listings"])))
-        write(f"{m['slug']}/index.html", render.model_page(m, ctx, cands[:4], content.get(m["slug"])))
+        similar = related.get(m["slug"]) or []
+        extras = sibling_links(m, in_stock, similar)
+        page_content = content_for_model(m, catalog, content.get(m["slug"]))
+        write(f"{m['slug']}/index.html", render.model_page(m, ctx, similar, page_content, extras))
     for bname, b_slug in brand_index:
         write(f"brand/{b_slug}/index.html", render.brand_page(ctx, bname, b_slug, brands[bname]))
     write("index.html", render.home_page(ctx, brands))
@@ -197,7 +205,8 @@ def main():
         urls.append((base + "/guides/", max(g["modified"] for g in guides)))
         urls += [(base + g["path"], g["modified"]) for g in guides]
     urls += [(f"{base}/brand/{bs}/", now_iso) for _, bs in brand_index]
-    urls += [(f"{base}/{m['slug']}/", m.get("last_changed", now_iso)) for m in sorted(models, key=lambda x: x["slug"])]
+    # Sold-out pages stay online for old links, but they are noindex and stay out of the sitemap.
+    urls += [(f"{base}/{m['slug']}/", m.get("last_changed", now_iso)) for m in sorted(in_stock, key=lambda x: x["slug"])]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     sm += [f"  <url><loc>{u}</loc><lastmod>{lm[:10]}</lastmod></url>" for u, lm in urls]
     sm.append("</urlset>")

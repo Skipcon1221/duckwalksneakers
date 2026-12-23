@@ -4,7 +4,16 @@ import re
 from html import escape as e
 
 from .links import listing_url, store_search_url, store_home_url
-from .models import size_sort_key
+from .models import clean_size, size_sort_key
+
+
+def cleaned_sizes(sizes):
+    out = []
+    for s in sizes:
+        cleaned, _ = clean_size(s)
+        if cleaned:
+            out.append(cleaned)
+    return out
 
 
 def fmt_price(v, cur="USD"):
@@ -12,11 +21,11 @@ def fmt_price(v, cur="USD"):
 
 
 def size_label(s):
-    return f"US {s}" if s else "Size n/a"
+    return f"US {s}" if s else "See listing"
 
 
 def size_range(sizes):
-    sizes = sorted({s for s in sizes if s}, key=size_sort_key)
+    sizes = sorted(set(cleaned_sizes(sizes)), key=size_sort_key)
     if not sizes:
         return ""
     return sizes[0] if len(sizes) == 1 else f"{sizes[0]} to {sizes[-1]}"
@@ -41,7 +50,7 @@ def fit_title(options, limit=TITLE_LIMIT):
 
 def size_phrase(sizes):
     """'Size 11' for one size, 'Sizes 10 to 12.5' for several, '' when no sizes are known."""
-    uniq = sorted({s for s in sizes if s}, key=size_sort_key)
+    uniq = sorted(set(cleaned_sizes(sizes)), key=size_sort_key)
     if not uniq:
         return ""
     return f"Size {uniq[0]}" if len(uniq) == 1 else f"Sizes {uniq[0]} to {uniq[-1]}"
@@ -65,7 +74,7 @@ def model_title(m, sizes, in_stock, site):
 
 def fit_sizes(sizes, room):
     """Every size if the list fits in room characters, else the range ('7 to 15')."""
-    uniq = sorted({s for s in sizes if s}, key=size_sort_key)
+    uniq = sorted(set(cleaned_sizes(sizes)), key=size_sort_key)
     full = ", ".join(uniq)
     return full if len(full) <= room else size_range(uniq)
 
@@ -74,7 +83,7 @@ def jsonld(obj):
     return '<script type="application/ld+json">' + json.dumps(obj, ensure_ascii=False).replace("</", "<\\/") + "</script>"
 
 
-def layout(ctx, *, title, description, canonical_path, body, head_extra="", og_image="", og_type="website"):
+def layout(ctx, *, title, description, canonical_path, body, head_extra="", og_image="", og_type="website", noindex=False):
     cfg = ctx["cfg"]
     base = cfg["base_url"].rstrip("/")
     sample_banner = ""
@@ -107,7 +116,7 @@ def layout(ctx, *, title, description, canonical_path, body, head_extra="", og_i
 <meta property="og:url" content="{e(base + canonical_path)}">
 {og}
 <meta name="twitter:card" content="summary_large_image">
-{'<meta name="robots" content="noindex">' if ctx["sample"] else ''}
+{'<meta name="robots" content="noindex">' if ctx["sample"] or noindex else ''}
 <link rel="stylesheet" href="/assets/style.css?v={ctx['build_id']}">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
@@ -198,7 +207,7 @@ def content_section(ctx, content, key, heading, hint):
     return placeholder(ctx, heading, hint)
 
 
-def model_page(m, ctx, similar, content):
+def model_page(m, ctx, similar, content, extra_links=None):
     cfg, seller = ctx["cfg"], ctx["seller"]
     base = cfg["base_url"].rstrip("/")
     path = f"/{m['slug']}/"
@@ -216,7 +225,7 @@ def model_page(m, ctx, similar, content):
         title = model_title(m, sizes, True, cfg["site_name"])
         conds = sorted({l["condition"] for l in m["listings"] if l["condition"]})
         nm = clean_name(m["name"]) + (f" ({m['style_code']})" if m.get("style_code") else "")
-        uniq_sizes = {x for x in sizes if x}
+        uniq_sizes = set(cleaned_sizes(sizes))
         lead = f"Shop the {nm} in US {'size' if len(uniq_sizes) == 1 else 'sizes'} "
         price_txt = f" from {fmt_price(min(prices))}."
         site_txt = f" Sold on eBay by {cfg['site_name']}."
@@ -241,9 +250,12 @@ def model_page(m, ctx, similar, content):
 
         rows = []
         for l in m["listings"]:
+            cond = l.get("condition") or ""
+            if l.get("size_note"):
+                cond = f"{cond} · {l['size_note']}" if cond else l["size_note"]
             rows.append(f"""<li class="size-row">
   <img src="{e(l['image'] or '/assets/no-photo.svg')}" alt="{e(m['name'])} {e(size_label(l['size']))}" loading="lazy" width="96" height="96">
-  <div class="size-info"><div class="size">{e(size_label(l['size']))}</div><div class="cond">{e(l['condition'])}</div></div>
+  <div class="size-info"><div class="size">{e(size_label(l['size']))}</div><div class="cond">{e(cond)}</div></div>
   <div class="size-price">{'<span class="bid">Current bid</span>' if l.get('auction') else ''}{e(fmt_price(l['price'], l['currency']))}<div class="ship">{e(ship_label(l))}</div></div>
   <a class="btn" href="{e(listing_url(l, cfg))}" rel="{'sponsored ' if cfg.get('epn_campaign_id') else ''}noopener">Buy on eBay</a>
 </li>""")
@@ -279,8 +291,7 @@ def model_page(m, ctx, similar, content):
     )
 
     similar_html = ""
-    if similar:
-        similar_html = f'<section class="similar"><h2>{"Similar pairs in stock" if not m["in_stock"] else "You might also like"}</h2><div class="grid">{"".join(card(s, ctx) for s in similar)}</div></section>'
+    extra_links = extra_links or []
 
     code = m.get("style_code") or ""
     code_in_h1 = bool(code) and "\u201c" not in m["name"] and code.lower() not in m["name"].lower()
@@ -304,8 +315,12 @@ def model_page(m, ctx, similar, content):
 {stock_html}"""
     own_html = f'<div class="own-content"><p class="own-label">From {e(cfg["site_name"])}</p>{content_html}</div>' if content_html else ""
     if similar:
-        similar_html = ebay_block(f'<h2>{"Similar pairs in stock" if not m["in_stock"] else "You might also like"}</h2><div class="grid">{"".join(card(s, ctx) for s in similar)}</div>',
+        similar_html = ebay_block(f'<h2>{"Similar shoes in stock" if not m["in_stock"] else "Similar shoes"}</h2><div class="grid">{"".join(card(s, ctx) for s in similar)}</div>',
                                   "Similar pairs from our live eBay listings")
+    extra_html = ""
+    if extra_links:
+        items = "".join(f'<li><a href="/{e(s["slug"])}/">{e(s["name"])}</a></li>' for s in extra_links)
+        extra_html = f'<nav class="related-links" aria-label="Related models"><h2>Related models</h2><ul>{items}</ul></nav>'
 
     guide_links = "".join(f'<li><a href="{e(g["path"])}">{e(g["title"])}</a></li>' for g in (ctx.get("model_guides") or {}).get(m["slug"], []))
     guide_html = f'<aside class="guide-links"><h2>Buying guides</h2><ul>{guide_links}</ul></aside>' if guide_links else ""
@@ -315,9 +330,11 @@ def model_page(m, ctx, similar, content):
 {own_html}
 </article>
 {guide_html}
-{similar_html}"""
+{similar_html}
+{extra_html}"""
     return layout(ctx, title=title, description=desc, canonical_path=path, body=body,
-                  head_extra="".join(jsonld(x) for x in ld), og_image=hero_img or "")
+                  head_extra="".join(jsonld(x) for x in ld), og_image=hero_img or "",
+                  noindex=not m["in_stock"])
 
 
 def home_page(ctx, brands):
@@ -328,7 +345,9 @@ def home_page(ctx, brands):
     chips = "".join(f'<a class="chip" href="/brand/{e(b_slug)}/">{e(name)}</a>' for (name, b_slug) in ctx["brand_index"])
     sections = []
     for (bname, b_slug) in ctx["brand_index"]:
-        ms = brands[bname]
+        ms = [m for m in brands[bname] if m["in_stock"]]
+        if not ms:
+            continue
         sections.append(f'<section class="brand-sec" id="b-{e(b_slug)}"><div class="sec-head"><h2>{e(bname)}</h2>'
                         f'<a href="/brand/{e(b_slug)}/">All {e(bname)} &rarr;</a></div>'
                         + ebay_block(f'<div class="grid">{"".join(card(m, ctx) for m in ms)}</div>') + '</section>')
@@ -354,10 +373,18 @@ def home_page(ctx, brands):
 
 def brand_page(ctx, bname, b_slug, models):
     cfg = ctx["cfg"]
-    n_in = sum(1 for m in models if m["in_stock"])
+    in_stock = [m for m in models if m["in_stock"]]
+    sold_out = [m for m in models if not m["in_stock"]]
+    n_in = len(in_stock)
+    sold_html = ""
+    if sold_out:
+        items = "".join(f'<li><a href="/{e(m["slug"])}/">{e(m["name"])}</a></li>' for m in sold_out)
+        sold_html = f'<section class="soldout-list"><h2>Sold out for now</h2><p class="muted">These pages stay up so old links still work. Photos and listing details are removed once a pair sells out.</p><ul>{items}</ul></section>'
+    grid = ebay_block('<div class="grid">' + ''.join(card(m, ctx) for m in in_stock) + '</div>') if in_stock else '<p class="lead">No pairs from this brand are listed right now.</p>'
     body = f"""<nav class="crumbs"><a href="/">Home</a> / <span>{e(bname)}</span></nav>
 <section class="brand-sec"><h1>{e(bname)} sneakers</h1><p class="lead">{n_in} {e(bname)} models in stock now. Pick a model to see every size and price.</p>
-{ebay_block('<div class="grid">' + ''.join(card(m, ctx) for m in models) + '</div>')}</section>"""
+{grid}</section>
+{sold_html}"""
     return layout(ctx, title=fit_title([f"{bname} Sneakers for Sale by Size | {cfg['site_name']}", f"{bname} Sneakers for Sale by Size"]),
                   description=f"Shop {n_in} {bname} sneaker models in stock at {cfg['site_name']}, with every size and price. Sold on eBay.",
                   canonical_path=f"/brand/{b_slug}/", body=body)
