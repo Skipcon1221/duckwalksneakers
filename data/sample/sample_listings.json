@@ -1064,6 +1064,124 @@
      "value": "2021"
     }
    ]
+  },
+  {
+   "itemId": "v1|SAMPLE0000000019|0",
+   "title": "Nike Dunk Low Retro Panda DD1391-100 Size 10 Mens New",
+   "price": {
+    "value": "118.00",
+    "currency": "USD"
+   },
+   "condition": "New with box",
+   "image": {
+    "imageUrl": "/sample-img/dd1391-100.svg"
+   },
+   "itemWebUrl": "https://www.ebay.com/itm/SAMPLE0000000019",
+   "seller": {
+    "username": "ukcats239"
+   },
+   "buyingOptions": [
+    "FIXED_PRICE",
+    "BEST_OFFER"
+   ],
+   "shippingOptions": [
+    {
+     "shippingCostType": "FIXED",
+     "shippingCost": {
+      "value": "14.95",
+      "currency": "USD"
+     }
+    }
+   ],
+   "localizedAspects": [
+    {
+     "name": "Brand",
+     "value": "Nike"
+    },
+    {
+     "name": "Model",
+     "value": "Dunk Low Retro"
+    },
+    {
+     "name": "Colorway",
+     "value": "Panda"
+    },
+    {
+     "name": "Style Code",
+     "value": "DD1391-100"
+    },
+    {
+     "name": "US Shoe Size",
+     "value": "10(SHOEBOXDAMAGE)"
+    },
+    {
+     "name": "Department",
+     "value": "Men"
+    },
+    {
+     "name": "Release Year",
+     "value": "2021"
+    }
+   ]
+  },
+  {
+   "itemId": "v1|SAMPLE0000000020|0",
+   "title": "Nike Dunk Low Retro Panda DD1391-100 Mens New",
+   "price": {
+    "value": "99.00",
+    "currency": "USD"
+   },
+   "condition": "New with box",
+   "image": {
+    "imageUrl": "/sample-img/dd1391-100.svg"
+   },
+   "itemWebUrl": "https://www.ebay.com/itm/SAMPLE0000000020",
+   "seller": {
+    "username": "ukcats239"
+   },
+   "buyingOptions": [
+    "FIXED_PRICE",
+    "BEST_OFFER"
+   ],
+   "shippingOptions": [
+    {
+     "shippingCostType": "FIXED",
+     "shippingCost": {
+      "value": "14.95",
+      "currency": "USD"
+     }
+    }
+   ],
+   "localizedAspects": [
+    {
+     "name": "Brand",
+     "value": "Nike"
+    },
+    {
+     "name": "Model",
+     "value": "Dunk Low Retro"
+    },
+    {
+     "name": "Colorway",
+     "value": "Panda"
+    },
+    {
+     "name": "Style Code",
+     "value": "DD1391-100"
+    },
+    {
+     "name": "US Shoe Size",
+     "value": "VARIES"
+    },
+    {
+     "name": "Department",
+     "value": "Men"
+    },
+    {
+     "name": "Release Year",
+     "value": "2021"
+    }
+   ]
   }
  ]
 }

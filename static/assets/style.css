@@ -80,6 +80,11 @@ a{color:inherit}
 .prose{max-width:720px}
 .placeholder{border:2px dashed #c79400;background:#fff8dc;border-radius:var(--radius);padding:12px 16px;margin:18px 0;font-size:.88rem;max-width:720px}
 .similar{margin:30px 0}
+.related-links{margin:26px 0}
+.related-links h2,.soldout-list h2{font-size:1.25rem;margin:0 0 10px;letter-spacing:-.01em}
+.related-links ul,.soldout-list ul{padding-left:20px;margin:0}
+.related-links li,.soldout-list li{margin:6px 0}
+.soldout-list{margin:26px 0}
 .site-footer{border-top:1px solid var(--line);margin-top:40px;padding:22px 0 30px;font-size:.85rem;color:var(--muted)}
 .site-footer strong{color:var(--ink)}
 .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
