@@ -132,6 +132,58 @@
     "5740": {
       "about": "The New Balance 57/40 is a chunky lifestyle shoe that mixes 574 and 997 shapes, with a thick midsole and a mixed upper.",
       "fit_notes": "Most people wear the New Balance 57/40 true to size. Check the US size on each listing."
+    },
+    "jordan 6 rings": {
+      "about": "The Jordan 6 Rings is a hybrid basketball shoe that mixes details from the Air Jordan models tied to Michael Jordan's six NBA championships. You will see a mid-cut upper, a heel pull, and familiar Jordan branding in one everyday pair.",
+      "fit_notes": "Many people start true to size in the Jordan 6 Rings. The padded heel can feel snug at first, so half a size up is a common choice if you want more room. Check the US size on each listing."
+    },
+    "jordan 11 cmft": {
+      "about": "The Air Jordan 11 CMFT is a comfort-focused take on the Air Jordan 11. It keeps the low, sleek 11 look with a softer build meant for daily wear.",
+      "fit_notes": "Most people start true to size in the Air Jordan 11 CMFT. Check the US size on each listing."
+    },
+    "jordan stay loyal": {
+      "about": "The Jordan Stay Loyal is a lifestyle basketball shoe with a padded collar and a mix of Jordan design cues. It is built as an everyday pair rather than a retro remake of one classic model.",
+      "fit_notes": "Most people wear the Jordan Stay Loyal true to size. Check the US size on each listing."
+    },
+    "jordan stay loyal 3": {
+      "about": "The Jordan Stay Loyal 3 is the third Stay Loyal lifestyle shoe. It keeps the padded collar and mixed Jordan look in a current everyday shape.",
+      "fit_notes": "Most people wear the Jordan Stay Loyal 3 true to size. Check the US size on each listing."
+    },
+    "jordan max aura": {
+      "about": "The Air Jordan Max Aura is a mid-cut lifestyle shoe with a Jordan look, a padded collar and a simple cupsole.",
+      "fit_notes": "Most people wear the Air Jordan Max Aura true to size. Check the US size on each listing."
+    },
+    "jordan max aura 2": {
+      "about": "The Jordan Max Aura 2 is the follow-up to the Max Aura. It stays a mid-cut lifestyle shoe with a padded collar and a straightforward cupsole.",
+      "fit_notes": "Most people wear the Jordan Max Aura 2 true to size. Check the US size on each listing."
+    },
+    "jordan mvp": {
+      "about": "The Air Jordan MVP is a lifestyle shoe that borrows the look of classic Jordan game shoes. It is built for daily wear with a padded collar and a durable cupsole.",
+      "fit_notes": "Most people start true to size in the Air Jordan MVP. Check the US size on each listing."
+    },
+    "jordan sixty plus": {
+      "about": "The Jordan Sixty Plus is a lifestyle shoe with a Jordan look, a padded collar and a simple cupsole.",
+      "fit_notes": "Most people wear the Jordan Sixty Plus true to size. Check the US size on each listing."
+    },
+    "jordan city boot": {
+      "about": "The Jordan City Boot is a boot-style Jordan shoe with a higher collar and a more covered upper than a standard low-top.",
+      "fit_notes": "Most people start true to size in the Jordan City Boot. Check the US size on each listing."
+    },
+    "jordan court": {
+      "about": "The Air Jordan Court is a court-inspired lifestyle shoe with a padded collar and a simple cupsole.",
+      "fit_notes": "Most people wear the Air Jordan Court true to size. Check the US size on each listing."
+    },
+    "jordan nfh": {
+      "about": "The Air Jordan NFH is a lifestyle shoe with a chunky sole and a mixed upper. It is built as an everyday pair rather than a retro remake of one classic model.",
+      "fit_notes": "Most people start true to size in the Air Jordan NFH. Check the US size on each listing."
+    },
+    "acg air exploraid": {
+      "about": "The Nike ACG Air Exploraid is a retro trail shoe with a layered upper, a neoprene-style inner sleeve and a visible Air unit in the heel. It is worn more as an outdoor-looking lifestyle pair than as a modern race shoe.",
+      "fit_notes": "Most people start true to size in the Air Exploraid. The front can feel narrow, so half a size up is a common choice for wide feet. Check the US size on each listing."
+    },
+    "990v6": {
+      "about": "The New Balance 990v6 is a Made in USA 990 runner with a mixed mesh and suede upper and FuelCell cushioning. It is a daily sneaker with a classic 990 shape.",
+      "fit_notes": "Most people wear the New Balance 990v6 true to size. Check the US size on each listing."
     }
   },
   "styles": {
@@ -226,6 +278,119 @@
     "FB8895-601": {
       "colorway": "Red Stardust",
       "about": "This Dunk Low is Red Stardust, officially Red Stardust/Summit White/Sanddrift. Sanddrift panels sit under Red Stardust overlays, with a white Swoosh and midsole."
+    },
+    "553558-066": {
+      "colorway": "Black/White/Gym Red",
+      "about": "This Air Jordan 1 Low is Black/White/Gym Red, often called Alternate Bred Toe. Black leather sits on the sides, with Gym Red on the toe and heel and a white Swoosh."
+    },
+    "553558-174": {
+      "colorway": "White/Aquatone/Celestial Gold",
+      "about": "This Air Jordan 1 Low is White/Aquatone/Celestial Gold, often called Aquatone. The upper is white leather with Aquatone overlays and Celestial Gold branding."
+    },
+    "BQ6472-050": {
+      "colorway": "Pure Platinum/Sky J Mauve",
+      "about": "This Air Jordan 1 Mid is Pure Platinum/Sky J Mauve, often called Sky J Mauve. Pure Platinum leather sits with Sky J Mauve overlays and a Sail midsole."
+    },
+    "DQ8426-042": {
+      "colorway": "Black/Royal Blue",
+      "about": "This Air Jordan 1 Mid is Black/Royal Blue, often called Black Royal Metallic. Royal Blue covers the toe, mid-panel and collar, with black overlays and a white midsole."
+    },
+    "DV1307-014": {
+      "colorway": "Cement Grey/University Blue",
+      "about": "This Air Jordan 1 High Zoom CMFT 2 is Cement Grey/University Blue. Cement Grey covers the base, with University Blue suede overlays and a white midsole."
+    },
+    "IQ9389-547": {
+      "colorway": "Court Purple/White/Black/University Gold",
+      "about": "This Air Jordan 1 Low SE is Court Purple/White/Black/University Gold, often called Lakers. Court Purple covers much of the upper, with University Gold accents and white and black trim."
+    },
+    "FQ7831-142": {
+      "colorway": "White/Black/Sail/Blue Grey",
+      "about": "This Air Jordan 1 Mid is White/Black/Sail/Blue Grey. The upper is white with black and brown panels and a Blue Grey embroidered Swoosh."
+    },
+    "HV4091-002": {
+      "colorway": "Black/Varsity Red/Sail/Flax",
+      "about": "This Air Jordan 1 Mid SE is Black/Varsity Red/Sail/Flax, often called Black Flax. A black base sits under Flax overlays, with Varsity Red branding and a Sail midsole."
+    },
+    "323419-147": {
+      "colorway": "White/Metallic Gold/Armory Navy",
+      "about": "This Jordan 6 Rings is White/Metallic Gold/Armory Navy. The upper is mostly white, with Metallic Gold branding and Armory Navy accents."
+    },
+    "DO1925-100": {
+      "colorway": "White/Black/Dark Concord",
+      "about": "This Jordan Jumpman Two Trey is White/Black/Dark Concord. The upper is white leather with Dark Concord and black accents."
+    },
+    "DV0788-001": {
+      "colorway": "Black/White",
+      "about": "This Air Force 1 '07 is Black/White, often called Panda. The upper is white leather with black overlays, a white midsole and a black outsole."
+    },
+    "FJ4146-110": {
+      "colorway": "White/Neutral Olive",
+      "about": "This Air Force 1 '07 is White/Neutral Olive. The upper is white leather, with Neutral Olive on the Swoosh, heel tab and outsole."
+    },
+    "FQ8714-005": {
+      "colorway": "Light Bone/Summit White/Light Armory Blue",
+      "about": "This Air Force 1 '07 LV8 is Light Bone/Summit White/Light Armory Blue. Light Bone and Summit White cover the upper, with Light Armory Blue on the Swoosh, laces and collar."
+    },
+    "FZ4123-394": {
+      "colorway": "Barely Green/Mint Foam/White",
+      "about": "This Air Force 1 '07 is Barely Green/Mint Foam/White, often called Mint Foam. White leather sits with mint green overlays, Swoosh and outsole."
+    },
+    "HM0721-002": {
+      "colorway": "Black/White/University Red",
+      "about": "This Air Force 1 '07 Next Nature is Black/White/University Red. The upper is black with white accents and a University Red Swoosh."
+    },
+    "HQ1966-700": {
+      "colorway": "Desert Ochre/Black",
+      "about": "This Air Force 1 '07 LV8 is Desert Ochre/Black. The upper is Desert Ochre suede, with black on the tongue, heel branding and outsole."
+    },
+    "IB6847-600": {
+      "colorway": "Gym Red/Summit White/Black",
+      "about": "This Air Force 1 '07 LV8 is Gym Red/Summit White/Black. Gym Red leather covers the upper, with a split black and white heel and a black cupsole."
+    },
+    "553558-067": {
+      "colorway": "Black/Summit White/Varsity Red",
+      "about": "This Air Jordan 1 Low is Black/Summit White/Varsity Red, often called Bred. The upper is black leather with Varsity Red on the toe, Swoosh and heel."
+    },
+    "IB8971-106": {
+      "colorway": "White/Black/Gym Red",
+      "about": "This Air Jordan 1 Low SE is White/Black/Gym Red, often called Black Toe. White leather sits with a black toe, eyestay and Swoosh, plus Gym Red on the heel and collar."
+    },
+    "DM0029-005": {
+      "colorway": "Light Smoke Grey/Armory Navy/Fire Red/Phantom",
+      "about": "This Air Max 90 is Light Smoke Grey/Armory Navy/Fire Red/Phantom, often called USA. Light Smoke Grey covers much of the upper, with Armory Navy, Fire Red and Phantom accents."
+    },
+    "DM0029-019": {
+      "colorway": "Platinum Tint/Blue Lightning/Wolf Grey/Iron Grey",
+      "about": "This Air Max 90 is Platinum Tint/Blue Lightning/Wolf Grey/Iron Grey. Platinum Tint and grey panels sit under Blue Lightning hits on the eyelets, Air unit and heel."
+    },
+    "DM0029-115": {
+      "colorway": "White/Light Bone/Neutral Olive/Cave Stone",
+      "about": "This Air Max 90 is White/Light Bone/Neutral Olive/Cave Stone. White and Light Bone cover the base, with Neutral Olive and Cave Stone accents."
+    },
+    "DM0029-600": {
+      "colorway": "Peony/Light Crimson/Team Crimson/White",
+      "about": "This Air Max 90 is Peony/Light Crimson/Team Crimson/White. White mesh sits under Peony overlays, with crimson on the mudguard and heel branding."
+    },
+    "FN6958-003": {
+      "colorway": "Pure Platinum/Alchemy Pink/Total Orange/Cool Grey",
+      "about": "This Air Max 90 is Pure Platinum/Alchemy Pink/Total Orange/Cool Grey. Grey panels cover most of the upper, with Alchemy Pink and Total Orange accents."
+    },
+    "HF3449-100": {
+      "colorway": "White/Khaki/Racer Blue/Black",
+      "about": "This Air Max 90 is White/Khaki/Racer Blue/Black. The upper is white mesh with khaki Swooshes, black lower panels and Racer Blue hits."
+    },
+    "HQ1988-500": {
+      "colorway": "Cave Purple/Off Noir/Black/Metallic Silver",
+      "about": "This Shox R4 is Cave Purple/Off Noir/Black/Metallic Silver. The upper is black, with Cave Purple side panels and Metallic Silver accents."
+    },
+    "IM6596-001": {
+      "colorway": "Black/Seaweed/Light Lemon Twist",
+      "about": "This Shox R4 is Black/Seaweed/Light Lemon Twist. The upper is black, with Seaweed and Light Lemon Twist hits that catch the light on the side panels."
+    },
+    "U990TN6": {
+      "colorway": "Wheat/Silver",
+      "about": "This New Balance 990v6 is Wheat/Silver. Wheat mesh and suede sit with silver N logos and a FuelCell midsole.",
+      "fit_notes": "Most people wear the New Balance 990v6 true to size. Check the US size on each listing."
     }
   }
 }
